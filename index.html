@@ -36,10 +36,25 @@
         <button class="quick" data-prompt="我們小組討論很發散，請幫我把下面的想法整理成 2～3 個核心主軸。"><span>🧠</span><b>整理討論</b><small>收斂點子與討論重點</small></button>
         <button class="quick" data-prompt="我現在有點累、恍神，事情很多做不下去。請陪我先做一個 1～2 分鐘的能量轉換微任務。"><span>🌱</span><b>專注支持</b><small>先恢復一點能量</small></button>
       </div>
+      <div class="support-panel">
+        <div class="support-heading"><b>✨ 也可以這樣使用</b><small>依照當下需要選擇，不必一次完成</small></div>
+        <div class="support-actions">
+          <button class="support-chip" data-prompt="我有很多事情要做，請先幫我排出優先順序，並且每次只給我一個下一步。">🧩 排出優先順序</button>
+          <button class="support-chip" data-prompt="我腦中有很多零散想法，請先幫我逐點整理，不要急著下結論。">💡 整理零散想法</button>
+          <button class="support-chip" data-prompt="我現在有點累或分心，請給我一個 1 分鐘內可以完成的休息或伸展任務。">🌿 一分鐘重整</button>
+          <button class="support-chip" data-prompt="小組討論時我跟不上，請幫我想一句自然的話，請組員放慢速度或重述重點。">🤝 跟上小組討論</button>
+        </div>
+      </div>
     </section>
 
     <section id="messages" class="messages" aria-live="polite"></section>
     <div class="composer-wrap">
+      <div class="composer-tools">
+        <button id="voiceBtn" class="tool-btn" type="button" title="語音轉文字">🎙️ 語音輸入</button>
+        <button id="readLastBtn" class="tool-btn" type="button" title="朗讀最新回覆">🔊 朗讀回覆</button>
+        <button id="stopReadBtn" class="tool-btn" type="button" title="停止朗讀">⏹ 停止</button>
+        <span id="voiceStatus" aria-live="polite">語音功能依瀏覽器支援情況提供</span>
+      </div>
       <div class="composer">
         <textarea id="messageInput" rows="1" maxlength="5000" placeholder="輸入你現在遇到的情況……（Enter 送出，Shift + Enter 換行）"></textarea>
         <button id="sendBtn" class="send" aria-label="送出訊息">➤</button>
