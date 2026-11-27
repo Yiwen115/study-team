@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7fc"><title>共學小隊｜AI 共學輔助夥伴</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">🌱</div><div><b>共學小隊</b><small>AI 共學輔助夥伴</small></div></div>
+    <button class="new-chat" id="newChat">＋ 開始新對話</button>
+    <div class="side-label">最近的對話</div>
+    <div id="historyList" class="history-list"></div>
+    <div class="side-bottom">
+      <button class="side-action" id="accessBtn">🔐 班級使用設定</button>
+      <button class="side-action" id="exportBtn">⬇ 匯出目前對話</button>
+      <p>對話紀錄儲存在這台裝置的瀏覽器，不會自動同步到其他同學的裝置。</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="開啟選單">☰</button>
+      <div><strong id="topTitle">新的對話</strong><small>溫暖合作・一步一步來</small></div>
+      <span class="status" id="status">● 尚未連線</span>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="welcome-mark">🌿</div>
+      <h1>嗨！今天想一起解決什麼？</h1>
+      <p>報告不知道怎麼開始、組員溝通卡關，或討論想法太多都沒關係。我會陪你整理出下一個做得到的小步驟。</p>
+      <div class="quick-grid">
+        <button class="quick" data-prompt="我們有一份大型分組報告，不知道怎麼開始，請幫我拆成 5～15 分鐘能完成的小步驟。"><span>📋</span><b>拆解任務</b><small>把大任務切成小步驟</small></button>
+        <button class="quick" data-prompt="我想提醒組員進度，但不想讓對方覺得被指責，請幫我想 2～3 種友善說法。"><span>💬</span><b>潤飾語氣</b><small>把話說清楚又不傷人</small></button>
+        <button class="quick" data-prompt="我們小組討論很發散，請幫我把下面的想法整理成 2～3 個核心主軸。"><span>🧠</span><b>整理討論</b><small>收斂點子與討論重點</small></button>
+        <button class="quick" data-prompt="我現在有點累、恍神，事情很多做不下去。請陪我先做一個 1～2 分鐘的能量轉換微任務。"><span>🌱</span><b>專注支持</b><small>先恢復一點能量</small></button>
+      </div>
+    </section>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="messageInput" rows="1" maxlength="5000" placeholder="輸入你現在遇到的情況……（Enter 送出，Shift + Enter 換行）"></textarea>
+        <button id="sendBtn" class="send" aria-label="送出訊息">➤</button>
+      </div>
+      <div class="composer-note"><span>AI 回覆可能有誤，重要資訊請自行確認。</span><span id="counter">0 / 5000</span></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h2>🔐 班級使用設定</h2>
+    <p>輸入授課者或管理者提供的班級通行碼。這是基本使用門檻，不是個人帳號驗證。</p>
+    <label for="classCode">班級通行碼</label>
+    <input id="classCode" type="password" autocomplete="off" placeholder="請輸入通行碼">
+    <button id="saveCode" class="primary">儲存設定</button>
+    <small id="modalHelp">通行碼由網站管理者設定；若尚未設定，請管理者查看部署說明。</small>
+  </div>
+</div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
