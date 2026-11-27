@@ -53,7 +53,7 @@ export default {
       }
       if (!contents.length || contents[contents.length-1].role !== "user") return json({error:"最後一則訊息格式不正確。"},400,cors);
 
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = env.GEMINI_MODEL || "gemini-3.8-flash";
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const result = await fetch(endpoint,{
         method:"POST",
