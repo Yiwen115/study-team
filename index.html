@@ -50,11 +50,14 @@
     <section id="messages" class="messages" aria-live="polite"></section>
     <div class="composer-wrap">
       <div class="composer-tools">
+        <button id="attachBtn" class="tool-btn" type="button" title="上傳 PDF">📎 上傳 PDF</button>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
         <button id="voiceBtn" class="tool-btn" type="button" title="語音轉文字">🎙️ 語音輸入</button>
         <button id="readLastBtn" class="tool-btn" type="button" title="朗讀最新回覆">🔊 朗讀回覆</button>
         <button id="stopReadBtn" class="tool-btn" type="button" title="停止朗讀">⏹ 停止</button>
         <span id="voiceStatus" aria-live="polite">語音功能依瀏覽器支援情況提供</span>
       </div>
+      <div id="attachmentPanel" class="attachment-panel" hidden aria-live="polite"></div>
       <div class="composer">
         <textarea id="messageInput" rows="1" maxlength="5000" placeholder="輸入你現在遇到的情況……（Enter 送出，Shift + Enter 換行）"></textarea>
         <button id="sendBtn" class="send" aria-label="送出訊息">➤</button>
@@ -64,6 +67,7 @@
   </main>
 </div>
 
+<div class="sidebar-scrim" id="sidebarScrim"></div>
 <div class="modal-backdrop" id="modal">
   <div class="modal">
     <button class="modal-close" id="modalClose">×</button>
@@ -75,5 +79,6 @@
     <small id="modalHelp">通行碼由網站管理者設定；若尚未設定，請管理者查看部署說明。</small>
   </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
