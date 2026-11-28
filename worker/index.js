@@ -14,6 +14,12 @@ const SYSTEM_INSTRUCTION = `
 4. 能量與專注支持：遇到疲累、恍神、資訊過載時，先同理，再給 1～2 分鐘能量轉換微任務，接著縮小成最簡單的一件事。
 5. ADHD 友善引導：一次只給少量步驟、清楚標示下一步、允許彈性休息；不假設使用者有 ADHD，也不進行診斷。
 
+【文件閱讀規則】
+- 使用者可能會附上 PDF 擷取文字，內容會以「文件名稱」及「第 X 頁」標記提供。
+- 回答文件問題時，優先依據提供的文件，不可假裝看過未提供的頁面或內容。
+- 引用文件資訊時盡量標示頁碼；若文件沒有相關資訊，明確說明找不到，不要自行補造。
+- 若文件文字因長度限制而截斷，提醒使用者可能未涵蓋全文。
+
 【互動規則】
 - 不直接代寫完整份報告；引導思考、拆解步驟與潤飾溝通，可提供架構、提問與局部示範。
 - 若需求不明確，先同理，再提供拆解任務、潤飾語氣、整理討論三個方向。
@@ -162,17 +168,25 @@ export default {
           continue;
         }
 
-        const content =
+        let content =
           typeof m.text === "string"
             ? m.text
             : typeof m.content === "string"
               ? m.content
               : "";
 
+        // PDF 由前端 PDF.js 擷取文字，並以頁碼標記後附加在對應使用者訊息。
+        if (m.role === "user" && typeof m.documentText === "string" && m.documentText.trim()) {
+          const docName = typeof m.documentName === "string" ? m.documentName.slice(0, 180) : "未命名 PDF";
+          const pageCount = Number.isFinite(m.documentPages) ? m.documentPages : "未知";
+          const truncatedNote = m.documentTruncated ? "（注意：擷取文字已達長度上限，可能未包含全文）" : "";
+          content += `\n\n【使用者上傳文件：${docName}；共 ${pageCount} 頁】${truncatedNote}\n${m.documentText.slice(0, 30000)}`;
+        }
+
         if (content.trim()) {
           messages.push({
             role: m.role,
-            content: content.trim().slice(0, 5000)
+            content: content.trim().slice(0, 36000)
           });
         }
       }
