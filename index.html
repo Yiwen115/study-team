@@ -2,19 +2,24 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7fc"><title>共學小隊｜AI 共學輔助夥伴</title>
+<meta name="theme-color" content="#fbf8f4"><meta name="description" content="陪你整理想法、理解教材、完成小組任務的 AI 共學夥伴。"><title>共學小隊｜AI 共學輔助夥伴</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
     <div class="brand"><div class="brand-icon">🌱</div><div><b>共學小隊</b><small>AI 共學輔助夥伴</small></div></div>
-    <button class="new-chat" id="newChat">＋ 開始新對話</button>
+    <button class="new-chat" id="newChat"><span>＋</span> 開始新對話</button>
+    <label class="history-search"><span>⌕</span><input id="historySearch" type="search" placeholder="搜尋對話紀錄"></label>
     <div class="side-label">最近的對話</div>
     <div id="historyList" class="history-list"></div>
     <div class="side-bottom">
-      <button class="side-action" id="accessBtn">🔐 班級使用設定</button>
-      <button class="side-action" id="exportBtn">⬇ 匯出目前對話</button>
+      <button class="side-action" id="toolsBtn">✦ 學習工具箱</button>
+      <button class="side-action" id="themeBtn">☾ 切換深色模式</button>
+      <button class="side-action" id="accessBtn">♧ 班級使用設定</button>
+      <button class="side-action" id="exportBtn">↗ 匯出目前對話</button>
+      <button class="side-action" id="importBtn">＋ 匯入對話備份</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
       <p>對話紀錄儲存在這台裝置的瀏覽器，不會自動同步到其他同學的裝置。</p>
     </div>
   </aside>
@@ -23,7 +28,7 @@
     <header class="topbar">
       <button class="mobile-menu" id="menuBtn" aria-label="開啟選單">☰</button>
       <div><strong id="topTitle">新的對話</strong><small>溫暖合作・一步一步來</small></div>
-      <span class="status" id="status">● 尚未連線</span>
+      <div class="top-actions"><button id="stopBtn" class="top-icon" title="停止生成" disabled>■</button><span class="status" id="status">● 尚未連線</span></div>
     </header>
 
     <section class="welcome" id="welcome">
@@ -35,6 +40,8 @@
         <button class="quick" data-prompt="我想提醒組員進度，但不想讓對方覺得被指責，請幫我想 2～3 種友善說法。"><span>💬</span><b>潤飾語氣</b><small>把話說清楚又不傷人</small></button>
         <button class="quick" data-prompt="我們小組討論很發散，請幫我把下面的想法整理成 2～3 個核心主軸。"><span>🧠</span><b>整理討論</b><small>收斂點子與討論重點</small></button>
         <button class="quick" data-prompt="我現在有點累、恍神，事情很多做不下去。請陪我先做一個 1～2 分鐘的能量轉換微任務。"><span>🌱</span><b>專注支持</b><small>先恢復一點能量</small></button>
+        <button class="quick" data-prompt="請根據我提供的教材，整理成考前複習筆記，包含核心概念、關鍵詞與容易混淆的地方。"><span>📚</span><b>考前複習</b><small>整理教材與重點</small></button>
+        <button class="quick" data-prompt="請依照我提供的內容出 8 題練習題，題型混合選擇題與簡答題。先不要公布答案，等我作答後再批改並解釋。"><span>✏️</span><b>練習測驗</b><small>出題、作答與解析</small></button>
       </div>
       <div class="support-panel">
         <div class="support-heading"><b>✨ 也可以這樣使用</b><small>依照當下需要選擇，不必一次完成</small></div>
@@ -50,14 +57,16 @@
     <section id="messages" class="messages" aria-live="polite"></section>
     <div class="composer-wrap">
       <div class="composer-tools">
-        <button id="attachBtn" class="tool-btn" type="button" title="上傳 PDF">📎 上傳 PDF</button>
-        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+        <button id="attachBtn" class="tool-btn" type="button" title="上傳教材或圖片">📎 上傳檔案</button>
+        <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.txt,.md,.csv,.json,.html,.srt,.vtt,.xml,.log,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/*" multiple hidden>
         <button id="voiceBtn" class="tool-btn" type="button" title="語音轉文字">🎙️ 語音輸入</button>
         <button id="readLastBtn" class="tool-btn" type="button" title="朗讀最新回覆">🔊 朗讀回覆</button>
+        <button id="focusBtn" class="tool-btn" type="button" title="專注計時器">◷ 專注計時</button>
         <button id="stopReadBtn" class="tool-btn" type="button" title="停止朗讀">⏹ 停止</button>
         <span id="voiceStatus" aria-live="polite">語音功能依瀏覽器支援情況提供</span>
       </div>
       <div id="attachmentPanel" class="attachment-panel" hidden aria-live="polite"></div>
+      <div id="focusPanel" class="focus-panel" hidden><div><b id="focusTime">25:00</b><small id="focusLabel">專注時間</small></div><button id="focusStart">開始</button><button id="focusReset">重設</button></div>
       <div class="composer">
         <textarea id="messageInput" rows="1" maxlength="5000" placeholder="輸入你現在遇到的情況……（Enter 送出，Shift + Enter 換行）"></textarea>
         <button id="sendBtn" class="send" aria-label="送出訊息">➤</button>
@@ -68,6 +77,22 @@
 </div>
 
 <div class="sidebar-scrim" id="sidebarScrim"></div>
+<div class="modal-backdrop" id="toolsModal">
+  <div class="modal tools-modal">
+    <button class="modal-close" id="toolsClose">×</button>
+    <p class="eyebrow">STUDY TOOLKIT</p><h2>學習工具箱</h2><p>選一個方向開始，內容可以再依照你的需求調整。</p>
+    <div class="toolkit-grid">
+      <button data-tool="請把我提供的資料整理成條理清楚的重點筆記，保留重要專有名詞，並標示資料沒有提到的部分。"><span>✧</span><b>重點筆記</b><small>濃縮教材、整理架構</small></button>
+      <button data-tool="請把這個主題用白話文解釋，先給簡單版本，再用生活例子說明，最後列出三個理解檢查問題。"><span>☁</span><b>白話解釋</b><small>概念拆解、生活例子</small></button>
+      <button data-tool="請根據我提供的資料設計 10 題測驗，先只顯示題目，一次出一題，等我回答後再公布解析。"><span>✎</span><b>互動測驗</b><small>逐題練習與回饋</small></button>
+      <button data-tool="請幫我製作 Anki 風格的問答式記憶卡，正面是問題，背面是精簡答案，重要概念不要遺漏。"><span>▤</span><b>記憶卡</b><small>整理成問答卡片</small></button>
+      <button data-tool="請幫我規劃一份 7 天讀書計畫，每天安排可完成的小任務，並預留彈性休息時間。先詢問我考試日期與可用時間。"><span>◷</span><b>讀書計畫</b><small>分配進度與休息</small></button>
+      <button data-tool="請將以下小組討論內容整理成會議紀錄，分成討論主題、共識、不同意見、待辦事項、負責人與期限；沒有提到的資訊請標示未指定。"><span>⌑</span><b>會議紀錄</b><small>共識、分工、待辦</small></button>
+      <button data-tool="請協助我修改這段文字，保留原本意思與我的語氣，改善邏輯、流暢度與錯字，並說明主要修改原因。"><span>✧</span><b>文字潤飾</b><small>保留原意改善表達</small></button>
+      <button data-tool="請協助我規劃簡報，先整理主題核心訊息，再安排每一頁標題、重點內容與適合的視覺呈現方式。"><span>▧</span><b>簡報架構</b><small>頁面安排與視覺建議</small></button>
+    </div>
+  </div>
+</div>
 <div class="modal-backdrop" id="modal">
   <div class="modal">
     <button class="modal-close" id="modalClose">×</button>
@@ -80,5 +105,7 @@
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
